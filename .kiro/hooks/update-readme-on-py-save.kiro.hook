@@ -1,0 +1,16 @@
+{
+  "enabled": true,
+  "name": "Auto-update README on Python save",
+  "description": "Cuando se guarda cualquier archivo .py, actualiza automáticamente el README.md con la lista de herramientas disponibles, ejemplos de preguntas para activar cada herramienta, e instrucciones de instalación y uso.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "**/*.py"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Un archivo .py del proyecto ha sido guardado. Actualiza el archivo mi-agente-aws/README.md con la información más reciente del proyecto. Para hacerlo:\n1. Lee los archivos mi-agente-aws/tools.py, mi-agente-aws/agent.py, mi-agente-aws/history_manager.py y mi-agente-aws/debug_collector.py para obtener el estado actual del código.\n2. Actualiza el README.md con:\n   - Lista actualizada de todas las herramientas disponibles (funciones en tools.py) con su descripción y propósito.\n   - Ejemplos concretos de preguntas que el usuario puede hacer en lenguaje natural para activar cada herramienta.\n   - Instrucciones de instalación y uso actualizadas (dependencias, configuración de variables de entorno, cómo ejecutar el agente).\nMantén el README en español y con formato Markdown claro y bien estructurado."
+  }
+}

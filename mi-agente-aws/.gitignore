@@ -1,0 +1,33 @@
+# Entorno virtual
+.venv/
+env/
+venv/
+
+# Variables de entorno
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Pytest / Hypothesis
+.pytest_cache/
+.hypothesis/
+
+# Historial generado en runtime
+historial.json
+
+# IDEs
+.vscode/
+.idea/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db

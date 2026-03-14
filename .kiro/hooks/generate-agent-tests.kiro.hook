@@ -1,0 +1,16 @@
+{
+  "enabled": true,
+  "name": "Generate Agent Tests on Save",
+  "description": "Cuando se guarda agent.py, genera o actualiza test_agent.py con pruebas unitarias usando pytest para cada herramienta, verificando tipos de retorno y manejo de inputs inválidos.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "mi-agente-aws/agent.py"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "El archivo agent.py acaba de ser guardado. Revisa el archivo mi-agente-aws/agent.py y mi-agente-aws/tools.py para identificar todas las herramientas definidas. Luego genera o actualiza el archivo mi-agente-aws/tests/test_agent.py con pruebas unitarias usando pytest que:\n1. Verifiquen que cada herramienta devuelve el tipo de dato correcto\n2. Manejen correctamente inputs inválidos (valores nulos, tipos incorrectos, strings vacíos, etc.)\n3. Usen mocks para dependencias externas como AWS o APIs\n4. Tengan nombres descriptivos que indiquen qué se está probando\n\nSi el archivo ya existe, actualízalo para reflejar cualquier cambio en las herramientas."
+  }
+}
